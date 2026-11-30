@@ -138,6 +138,7 @@
     #product-blender-details[hidden] { display: none; }
     #product-speaker-details[hidden] { display: none; }
     #product-yuwell-details[hidden] { display: none; }
+    #product-pressure-washer-details[hidden] { display: none; }
     h1 { margin: 8px 0 12px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; }
     .price { margin: 0 0 22px; color: #b3132b; font-size: 24px; font-weight: 700; }
     .advance-payment-flasher {
@@ -506,6 +507,29 @@
           <p>Package contents and included cables may vary slightly by supply batch. Please check the received item and follow the printed instruction manual.</p>
           <p class="note">Cash on delivery available across Pakistan. Measurements are for personal monitoring and do not replace advice from a qualified healthcare professional.</p>
         </div>
+        <div id="product-pressure-washer-details" hidden>
+          <h2>Product highlights</h2>
+          <ul>
+            <li>SOARFLY portable electric high-pressure washer with a built-in carry handle.</li>
+            <li>160-bar pressure is stated in the supplied promotional artwork; check the machine label and manual for the rated working pressure.</li>
+            <li>The supplied artwork describes SOARFLY as a Korean brand and the item as a Korea import. Country of manufacture should be confirmed from the product packaging.</li>
+            <li>Suited to routine outdoor cleaning such as cars, patios, driveways, garden furniture and fences; use an appropriate spray setting and keep the jet away from delicate surfaces.</li>
+            <li>Compact handheld unit with a power cord, water inlet and high-pressure outlet connections.</li>
+            <li>Use clean water only, as instructed on the washer casing. Follow the supplied manual and connect the water supply before switching the unit on.</li>
+          </ul>
+          <h2>Advertised 9-piece kit</h2>
+          <p>The supplied artwork shows a spray gun, high-pressure hose, water inlet hose, quick connectors, water filter and foam bottle. Confirm the exact piece count and included fittings when ordering.</p>
+          <h2>Warranty and package notes</h2>
+          <p>The promotional artwork displays a 5-year warranty. Please confirm the warranty provider, coverage and claim process with the seller before purchase. Package contents may vary by batch.</p>
+          <h2>Setup and care</h2>
+          <ul>
+            <li>Confirm this model's water-source, electrical and accessory requirements before use; model capabilities can differ across the SOARFLY range.</li>
+            <li>After use, flush with clean water, store the washer in a dry place, and check hoses and connections regularly for wear or leaks.</li>
+            <li>Use the foam bottle and any spray attachments only with compatible cleaning products and fittings.</li>
+          </ul>
+          <p>For general cleaning applications and care advice, see the <a href="https://tool.soarfly.net/pages/soarfly-pressure-washer-faq" target="_blank" rel="noopener noreferrer">SOARFLY pressure washer FAQ</a>. Always follow this model's manual for operating instructions and specifications.</p>
+          <p class="note">High-pressure spray can cause injury or damage. Never direct the jet at people, animals, electrical equipment or fragile finishes; follow the product manual. Cash on delivery available across Pakistan.</p>
+        </div>
       </section>
     </div>
     <section class="related-products" aria-labelledby="related-products-heading">
@@ -598,6 +622,14 @@
       ["Change_background_and_mention_title_bdd15d44_2K.jpg", "Yuwell YE660 upper-arm blood pressure cuff"],
       ["Change_background_and_add_title_3e15bf24_2K.jpg", "Yuwell YE660 power adapter and charger"]
     ];
+    const pressureWasherImages = [
+      ["main picture.jpg", "SOARFLY pressure washer promotional image with advertised features and kit"],
+      ["change_background_white_3cc572e9_2K.jpg", "SOARFLY pressure washer with spray gun, pressure hose and water inlet hose"],
+      ["change_background_to_whaite_fd0e3875_2K.jpg", "Front view of the SOARFLY pressure washer"],
+      ["change_background_to_whaite_a8092f2a_2K.jpg", "Rear view of the SOARFLY pressure washer and water inlet"],
+      ["change_background_white_c1ec4b17_2K.jpg", "Spray gun and power plug details"],
+      ["change_background_white_9635220b_2K.jpg", "Pressure washer accessories packed in the box"]
+    ];
     const catalogProducts = {
       1: {
         title: "Philips InnoSpire Go Portable Mesh Nebulizer",
@@ -668,6 +700,13 @@
         price: "Rs. 5,500",
         image: "yuwell bp monitor/Using_images_to_create_ads_b6da4746_2K.jpg",
         alt: "Yuwell YE660 electronic blood pressure monitor in a home setting"
+      },
+      11: {
+        title: "SOARFLY Portable High-Pressure Washer - Korean Brand",
+        description: "Portable electric pressure washer advertised at 160 bar, with a 9-piece cleaning kit for cars, patios and outdoor surfaces.",
+        price: "Rs. 14,999",
+        image: "pressure washer/main picture.jpg",
+        alt: "SOARFLY portable high-pressure washer advertised as a Korean brand, with its nine-piece accessory kit"
       }
     };
 
@@ -787,7 +826,7 @@
       });
     }
 
-    if (selectedProduct >= 2 && selectedProduct <= 10) {
+    if (selectedProduct >= 2 && selectedProduct <= 11) {
       const catalogProduct = catalogProducts[selectedProduct];
       const title = productParams.get("title") || (catalogProduct && catalogProduct.title);
       const image = productParams.get("image");
@@ -887,6 +926,12 @@
         mainImage.alt = firstImage[1];
         document.getElementById("product-yuwell-details").hidden = false;
         renderGallery(yuwellImages, "yuwell bp monitor");
+      } else if (selectedProduct === 11) {
+        const firstImage = pressureWasherImages[0];
+        mainImage.src = `pressure washer/${firstImage[0]}`;
+        mainImage.alt = firstImage[1];
+        document.getElementById("product-pressure-washer-details").hidden = false;
+        renderGallery(pressureWasherImages, "pressure washer");
       } else {
         mainImage.src = image;
         mainImage.alt = alt;
