@@ -317,7 +317,7 @@
     <div class="announcement-bar">✓ 100% Genuine Guaranteed&nbsp; | &nbsp;Fast Dispatch &amp; Cash on Delivery&nbsp; | &nbsp;WhatsApp: +92 322 4268147</div>
     <div class="header-content">
       <a class="brand" href="index.html#home" aria-label="Genuine Products home">
-        <img src="logo/logo.jpg" alt="Genuine Products logo">
+        <img src="optimized/logo/logo.jpg" alt="Genuine Products logo">
         <span>Genuine Products</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
@@ -331,7 +331,7 @@
   <main class="page">
     <div class="product">
       <section aria-label="Product photos" id="product-gallery">
-        <img class="main-image" id="main-image" src="Philips Mesh Nebulizer/Redesign_original_picture_4K_202607221439.jpeg" alt="Philips InnoSpire Go portable mesh nebulizer with carrying case">
+        <img class="main-image" id="main-image" src="optimized/Philips Mesh Nebulizer/Redesign_original_picture_4K_202607221439.jpeg" alt="Philips InnoSpire Go portable mesh nebulizer with carrying case" decoding="async" fetchpriority="high">
         <div class="gallery" id="gallery"></div>
       </section>
       <section>
@@ -635,77 +635,77 @@
         title: "Philips InnoSpire Go Portable Mesh Nebulizer",
         description: "Portable, rechargeable nebulizer with a carrying case.",
         price: "Rs. 6,500",
-        image: "Philips Mesh Nebulizer/Redesign_original_picture_4K_202607221439.jpeg",
+        image: "optimized/Philips Mesh Nebulizer/Redesign_original_picture_4K_202607221439.jpeg",
         alt: "Philips InnoSpire Go portable mesh nebulizer"
       },
       2: {
         title: "TRUE CHECK Blood Glucose Monitoring System",
         description: "Meter kit shown with case, lancing device, test strips and lancets.",
         price: "Rs. 1,499",
-        image: "pics of glucometer/glucometer (10).jpg",
+        image: "optimized/pics of glucometer/glucometer (10).jpg",
         alt: "TRUE CHECK blood glucose meter kit with accessories"
       },
       3: {
         title: "TRUE CHECK Blood Glucose Monitoring System - 50 Strips",
         description: "TRUE CHECK meter kit with case, lancing device, 50 test strips and lancets.",
         price: "Rs. 2,499",
-        image: "pics of glucometer/glucometer (10).jpg",
+        image: "optimized/pics of glucometer/glucometer (10).jpg",
         alt: "TRUE CHECK blood glucose meter kit with 50 test strips"
       },
       4: {
         title: "TRUE CHECK Blood Glucose Test Strips - 50 Count",
         description: "50 test strips for use with a compatible TRUE CHECK blood glucose meter. Meter and lancets are not included.",
         price: "Rs. 1,999",
-        image: "pics of glucometer/glucometer (15).jpg",
+        image: "optimized/pics of glucometer/glucometer (15).jpg",
         alt: "TRUE CHECK blood glucose test strips"
       },
       5: {
         title: "EasyRich 6-Piece Kitchen Knife Set - Pink & Green, 2 Colours",
         description: "Premium stainless kitchen knife set with hygienic non-stick coating, imported from HongKong and available in two colours.",
         price: "Rs 2999",
-        image: "knifeset pics/Pink_knifeset_like_greenset_design_202607211846.jpeg",
+        image: "optimized/knifeset pics/Pink_knifeset_like_greenset_design_202607211846.jpeg",
         alt: "EasyRich kitchen knife set in pink and green"
       },
       6: {
         title: "Arc Lighter Rechargeable with Type-C Charging & LED Display",
         description: "Rechargeable flexible-neck electric arc lighter with Type-C charging and an LED battery display.",
         price: "Rs. 999",
-        image: "lighter pics/add_logo_ad84c13e.jpg",
+        image: "optimized/lighter pics/add_logo_ad84c13e.jpg",
         alt: "Rechargeable flexible-neck arc lighter"
       },
       7: {
         title: "Besiter Infrared Forehead Thermometer - BST-0801",
         description: "Fast, non-contact digital thermometer with a clear display and safe 2-second readings.",
         price: "Rs. 1,699",
-        image: "gun/Gemini_Generated_Image_26sk9926sk9926sk.jpg",
+        image: "optimized/gun/Gemini_Generated_Image_26sk9926sk9926sk.jpg",
         alt: "Besiter infrared forehead thermometer"
       },
       8: {
         title: "Matrix MX-1422 400W Hand Blender",
         description: "Powerful 400W immersion blender with turbo mode and stainless-steel blending blades.",
         price: "Rs 2999",
-        image: "hand blender/Make_impressive_ad_image_72c83b91_2K.jpg",
+        image: "optimized/hand blender/Make_impressive_ad_image_72c83b91_2K.jpg",
         alt: "Matrix MX-1422 400W hand blender"
       },
       9: {
         title: "Portable Wireless Bluetooth Speaker",
         description: "Portable wireless speaker with powerful sound, Bluetooth connectivity, flashlight and built-in battery.",
         price: "Rs. 1,999",
-        image: "speaker/no_change_f548db28.jpg",
+        image: "optimized/speaker/no_change_f548db28.jpg",
         alt: "Portable wireless speaker advertising banner"
       },
       10: {
         title: "Yuwell YE660 Electronic Blood Pressure Monitor",
         description: "Automatic upper-arm blood pressure monitor with a 22-45 cm cuff, voice broadcast, irregular heartbeat indication and large digital display.",
         price: "Rs. 5,500",
-        image: "yuwell bp monitor/Using_images_to_create_ads_b6da4746_2K.jpg",
+        image: "optimized/yuwell bp monitor/Using_images_to_create_ads_b6da4746_2K.jpg",
         alt: "Yuwell YE660 electronic blood pressure monitor in a home setting"
       },
       11: {
         title: "SOARFLY Portable High-Pressure Washer - Korean Brand",
         description: "Portable electric pressure washer advertised at 160 bar, with a 9-piece cleaning kit for cars, patios and outdoor surfaces.",
         price: "Rs. 14,999",
-        image: "pressure washer/main picture.jpg",
+        image: "optimized/pressure washer/main picture.jpg",
         alt: "SOARFLY portable high-pressure washer advertised as a Korean brand, with its nine-piece accessory kit"
       }
     };
@@ -806,7 +806,8 @@
 
     function renderGallery(images, folder) {
       images.forEach(([file, description], index) => {
-        const source = /^https?:|^file:/.test(String(file)) ? String(file) : `${folder}/${file}`;
+        const imageFolder = folder === "Philips Mesh Nebulizer" ? `optimized/${folder}` : folder;
+        const source = /^https?:|^file:/.test(String(file)) ? String(file) : `${imageFolder}/${file}`;
         const button = document.createElement("button");
         const thumbnail = document.createElement("img");
         button.type = "button";
