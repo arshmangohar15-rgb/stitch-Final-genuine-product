@@ -239,6 +239,53 @@ input:focus { --tw-ring-color: #b3132b !important; }
   font-size: 1rem;
   line-height: 1.25rem;
 }
+.product-price-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin-bottom: 0.25rem;
+}
+.product-original-price {
+  color: #81515a;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.product-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.15rem 0.4rem;
+  background: #b3132b;
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  #productsContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  #productsContainer > .product-item > a:first-child {
+    height: clamp(120px, 38vw, 165px);
+    flex-basis: clamp(120px, 38vw, 165px);
+  }
+  #productsContainer .product-item > div.p-space-md {
+    padding: 0.625rem;
+  }
+  #productsContainer .product-item .font-headline-sm {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 360px) {
+  #productsContainer { gap: 0.5rem; }
+  #productsContainer > .product-item > a:first-child {
+    height: 120px;
+    flex-basis: 120px;
+  }
+}
 #productsContainer .product-item .border-t > .grid { gap: 0.25rem; }
 #productsContainer .product-item .border-t > .grid > a {
   height: 2rem;
@@ -870,6 +917,10 @@ src="https://www.facebook.com/tr?id=1747145070099566&amp;ev=PageView&amp;noscrip
       const stopHomeSlider = () => window.clearInterval(homeSliderTimer);
 
       startHomeSlider();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopHomeSlider();
+        else startHomeSlider();
+      });
       homeSlider.addEventListener('mouseenter', stopHomeSlider);
       homeSlider.addEventListener('mouseleave', startHomeSlider);
       homeSlider.addEventListener('focusin', stopHomeSlider);
@@ -1083,7 +1134,7 @@ src="https://www.facebook.com/tr?id=1747145070099566&amp;ev=PageView&amp;noscrip
 
     shuffleCustomerReviews();
     renderCustomerReviews();
-    window.setInterval(renderCustomerReviews, 5000);
+    window.setInterval(renderCustomerReviews, 12000);
 
     const productDescriptions = [
       'Portable, rechargeable nebulizer with a carrying case.',
@@ -1105,10 +1156,33 @@ src="https://www.facebook.com/tr?id=1747145070099566&amp;ev=PageView&amp;noscrip
       return url.href;
     }
 
+    function getOriginalPriceText(priceText) {
+      const match = priceText.match(/(?:Rs\.?|PKR)\s*([\d,]+(?:\.\d{1,2})?)/i);
+      if (!match) return null;
+      const salePrice = Number(match[1].replace(/,/g, ''));
+      if (!Number.isFinite(salePrice)) return null;
+      const originalPrice = Math.round(salePrice / 0.65);
+      return `Rs. ${new Intl.NumberFormat('en-PK').format(originalPrice)}`;
+    }
+
     document.querySelectorAll('.product-item').forEach((card, index) => {
       card.dataset.productId = String(index + 1);
       const description = card.querySelector('p.font-body-sm');
       if (description) description.textContent = productDescriptions[index];
+      const salePrice = card.querySelector('.font-headline-sm');
+      const originalPriceText = salePrice && getOriginalPriceText(salePrice.textContent);
+      if (salePrice && originalPriceText) {
+        const priceMeta = document.createElement('div');
+        priceMeta.className = 'product-price-meta';
+        const originalPrice = document.createElement('del');
+        originalPrice.className = 'product-original-price';
+        originalPrice.textContent = originalPriceText;
+        const discountBadge = document.createElement('span');
+        discountBadge.className = 'product-discount-badge';
+        discountBadge.textContent = '35% OFF';
+        priceMeta.append(originalPrice, discountBadge);
+        salePrice.parentNode.insertBefore(priceMeta, salePrice);
+      }
       card.querySelectorAll('a[data-path="product-detail"]').forEach(link => {
         link.href = productDetailUrl(card);
       });

@@ -140,7 +140,30 @@
     #product-yuwell-details[hidden] { display: none; }
     #product-pressure-washer-details[hidden] { display: none; }
     h1 { margin: 8px 0 12px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; }
-    .price { margin: 0 0 22px; color: #b3132b; font-size: 24px; font-weight: 700; }
+    .price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+      margin: 0 0 22px;
+      color: #b3132b;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .original-price { color: #81515a; font-size: 16px; font-weight: 500; }
+    .sale-price { color: #b3132b; }
+    .discount-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: #b3132b;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
     .advance-payment-flasher {
       display: flex;
       align-items: center;
@@ -295,7 +318,17 @@
     }
     .related-card-content { padding: 12px; }
     .related-card h3 { margin: 0; font-size: 15px; line-height: 1.4; }
-    .related-card p { margin: 8px 0 0; color: #b3132b; font-weight: 700; }
+    .related-price-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      margin: 8px 0 0;
+      color: #b3132b;
+      font-weight: 700;
+    }
+    .related-price-meta .original-price { font-size: 12px; }
+    .related-price-meta .discount-badge { font-size: 10px; }
     @media (max-width: 720px) {
       .header-content { flex-direction: column; gap: 10px; padding: 12px 0; }
       .brand { font-size: 18px; }
@@ -304,7 +337,7 @@
       .main-nav a { padding: 9px 11px; font-size: 12px; }
       .product { grid-template-columns: 1fr; gap: 24px; }
       .product > section { padding: 16px; }
-      .main-image { height: 110vw; min-height: 0; max-height: 560px; }
+      .main-image { height: min(78vw, 430px); min-height: 260px; max-height: 430px; }
       .gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
   </style>
@@ -346,7 +379,11 @@
           </svg>
           <span>Order via WhatsApp</span>
         </a>
-        <p class="price" id="product-price">Rs. 6,500</p>
+        <p class="price" id="product-price" aria-label="Original price Rs. 10,000. 35% discount. Sale price Rs. 6,500">
+          <del class="original-price">Rs. 10,000</del>
+          <span class="sale-price">Rs. 6,500</span>
+          <span class="discount-badge">35% OFF</span>
+        </p>
         <p id="product-description">A compact, rechargeable mesh nebulizer shown with a mouthpiece and carrying case.</p>
 
         <div id="product-one-details">
@@ -714,6 +751,36 @@
     const gallery = document.getElementById("gallery");
     const productParams = new URLSearchParams(window.location.search);
     const selectedProduct = Number(productParams.get("product") || window.location.hash.slice(1));
+    function getOriginalPriceText(priceText) {
+      const match = String(priceText).match(/(?:Rs\.?|PKR)\s*([\d,]+(?:\.\d{1,2})?)/i);
+      if (!match) return null;
+
+      const saleAmount = Number(match[1].replace(/,/g, ""));
+      if (!Number.isFinite(saleAmount)) return null;
+      return `Rs. ${new Intl.NumberFormat("en-PK").format(Math.round(saleAmount / 0.65))}`;
+    }
+
+    function renderProductPrice(priceText) {
+      const priceElement = document.getElementById("product-price");
+      const originalPriceText = getOriginalPriceText(priceText);
+      if (!originalPriceText) {
+        priceElement.textContent = priceText;
+        priceElement.setAttribute("aria-label", `Price ${priceText}`);
+        return;
+      }
+
+      const originalPrice = document.createElement("del");
+      originalPrice.className = "original-price";
+      originalPrice.textContent = originalPriceText;
+      const salePrice = document.createElement("span");
+      salePrice.className = "sale-price";
+      salePrice.textContent = priceText;
+      const discountBadge = document.createElement("span");
+      discountBadge.className = "discount-badge";
+      discountBadge.textContent = "35% OFF";
+      priceElement.replaceChildren(originalPrice, salePrice, discountBadge);
+      priceElement.setAttribute("aria-label", `Original price ${originalPriceText}. 35% discount. Sale price ${priceText}`);
+    }
     const whatsAppOrderUrl = (productName, customer) => {
       const message = customer
         ? `Hello Genuine Products, I would like to place an order.\nProduct: ${productName}\nName: ${customer.name}\nNumber: ${customer.number}\nCity: ${customer.city}`
@@ -793,7 +860,22 @@
           const title = document.createElement("h3");
           title.textContent = product.title;
           const price = document.createElement("p");
-          price.textContent = product.price;
+          price.className = "related-price-meta";
+          const originalPriceText = getOriginalPriceText(product.price);
+          if (originalPriceText) {
+            const originalPrice = document.createElement("del");
+            originalPrice.className = "original-price";
+            originalPrice.textContent = originalPriceText;
+            const salePrice = document.createElement("span");
+            salePrice.className = "sale-price";
+            salePrice.textContent = product.price;
+            const discountBadge = document.createElement("span");
+            discountBadge.className = "discount-badge";
+            discountBadge.textContent = "35% OFF";
+            price.append(originalPrice, salePrice, discountBadge);
+          } else {
+            price.textContent = product.price;
+          }
           content.append(title, price);
           link.append(image, content);
           return link;
@@ -838,9 +920,7 @@
 
       document.title = `${title} | Genuine Products`;
       document.getElementById("product-title").textContent = title;
-      document.getElementById("product-price").textContent = usdPrice
-        ? `${price} (${usdPrice})`
-        : price;
+      renderProductPrice(usdPrice ? `${price} (${usdPrice})` : price);
       document.getElementById("product-description").textContent = description;
       document.getElementById("product-one-details").hidden = true;
 

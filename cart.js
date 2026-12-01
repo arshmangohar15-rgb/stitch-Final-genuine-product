@@ -113,6 +113,17 @@
       .cart-item img { width: 76px; height: 76px; border-radius: 9px; background: #fff0f2; object-fit: contain; }
       .cart-item-name { margin: 0 0 4px; color: #351018; font: 700 14px/1.4 Inter, Arial, sans-serif; }
       .cart-item-price, .cart-item-subtotal { margin: 0; color: #70404a; font: 13px/1.5 Inter, Arial, sans-serif; }
+      .cart-item-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; }
+      .cart-item-original-price { color: #81515a; font-size: 11px; }
+      .cart-item-discount {
+        border-radius: 999px;
+        padding: 2px 6px;
+        background: #b3132b;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
       .cart-item-subtotal { margin-top: 3px; color: #8d1429; font-weight: 700; }
       .cart-item-controls { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; }
       .cart-quantity { display: inline-flex; align-items: center; border: 1px solid #efc2c8; border-radius: 8px; overflow: hidden; }
@@ -258,7 +269,8 @@
     const price = document.getElementById('product-price');
     const image = document.getElementById('main-image');
     if (!title || !price || !image) return null;
-    const amount = getPrice(price.textContent);
+    const salePrice = price.querySelector('.sale-price');
+    const amount = getPrice(salePrice ? salePrice.textContent : price.textContent);
     if (!Number.isFinite(amount)) return null;
     const params = new URLSearchParams(window.location.search);
     const productId = params.get('product') || window.location.hash.slice(1) || '1';
@@ -404,7 +416,15 @@
         name.textContent = item.name;
         const price = document.createElement('p');
         price.className = 'cart-item-price';
-        price.textContent = `${formatPrice(item.price)} each`;
+        const originalPrice = document.createElement('del');
+        originalPrice.className = 'cart-item-original-price';
+        originalPrice.textContent = formatPrice(Math.round(item.price / 0.65));
+        const salePrice = document.createElement('span');
+        salePrice.textContent = `${formatPrice(item.price)} each`;
+        const discount = document.createElement('span');
+        discount.className = 'cart-item-discount';
+        discount.textContent = '35% OFF';
+        price.append(originalPrice, salePrice, discount);
         const subtotal = document.createElement('p');
         subtotal.className = 'cart-item-subtotal';
         subtotal.textContent = `Subtotal: ${formatPrice(item.price * item.quantity)}`;
