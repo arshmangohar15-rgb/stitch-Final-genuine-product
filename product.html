@@ -379,10 +379,10 @@
           </svg>
           <span>Order via WhatsApp</span>
         </a>
-        <p class="price" id="product-price" aria-label="Original price Rs. 10,000. 35% discount. Sale price Rs. 6,500">
-          <del class="original-price">Rs. 10,000</del>
+        <p class="price" id="product-price" aria-label="Original price Rs. 8,667. 25% discount. Sale price Rs. 6,500">
+          <del class="original-price">Rs. 8,667</del>
           <span class="sale-price">Rs. 6,500</span>
-          <span class="discount-badge">35% OFF</span>
+          <span class="discount-badge">25% OFF</span>
         </p>
         <p id="product-description">A compact, rechargeable mesh nebulizer shown with a mouthpiece and carrying case.</p>
 
@@ -757,7 +757,7 @@
 
       const saleAmount = Number(match[1].replace(/,/g, ""));
       if (!Number.isFinite(saleAmount)) return null;
-      return `Rs. ${new Intl.NumberFormat("en-PK").format(Math.round(saleAmount / 0.65))}`;
+      return `Rs. ${new Intl.NumberFormat("en-PK").format(Math.round(saleAmount / 0.75))}`;
     }
 
     function renderProductPrice(priceText) {
@@ -777,9 +777,9 @@
       salePrice.textContent = priceText;
       const discountBadge = document.createElement("span");
       discountBadge.className = "discount-badge";
-      discountBadge.textContent = "35% OFF";
+      discountBadge.textContent = "25% OFF";
       priceElement.replaceChildren(originalPrice, salePrice, discountBadge);
-      priceElement.setAttribute("aria-label", `Original price ${originalPriceText}. 35% discount. Sale price ${priceText}`);
+      priceElement.setAttribute("aria-label", `Original price ${originalPriceText}. 25% discount. Sale price ${priceText}`);
     }
     const whatsAppOrderUrl = (productName, customer) => {
       const message = customer
@@ -871,7 +871,7 @@
             salePrice.textContent = product.price;
             const discountBadge = document.createElement("span");
             discountBadge.className = "discount-badge";
-            discountBadge.textContent = "35% OFF";
+            discountBadge.textContent = "25% OFF";
             price.append(originalPrice, salePrice, discountBadge);
           } else {
             price.textContent = product.price;

@@ -1161,7 +1161,7 @@ src="https://www.facebook.com/tr?id=1747145070099566&amp;ev=PageView&amp;noscrip
       if (!match) return null;
       const salePrice = Number(match[1].replace(/,/g, ''));
       if (!Number.isFinite(salePrice)) return null;
-      const originalPrice = Math.round(salePrice / 0.65);
+      const originalPrice = Math.round(salePrice / 0.75);
       return `Rs. ${new Intl.NumberFormat('en-PK').format(originalPrice)}`;
     }
 
@@ -1179,7 +1179,7 @@ src="https://www.facebook.com/tr?id=1747145070099566&amp;ev=PageView&amp;noscrip
         originalPrice.textContent = originalPriceText;
         const discountBadge = document.createElement('span');
         discountBadge.className = 'product-discount-badge';
-        discountBadge.textContent = '35% OFF';
+        discountBadge.textContent = '25% OFF';
         priceMeta.append(originalPrice, discountBadge);
         salePrice.parentNode.insertBefore(priceMeta, salePrice);
       }

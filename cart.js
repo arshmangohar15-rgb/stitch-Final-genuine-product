@@ -418,12 +418,12 @@
         price.className = 'cart-item-price';
         const originalPrice = document.createElement('del');
         originalPrice.className = 'cart-item-original-price';
-        originalPrice.textContent = formatPrice(Math.round(item.price / 0.65));
+        originalPrice.textContent = formatPrice(Math.round(item.price / 0.75));
         const salePrice = document.createElement('span');
         salePrice.textContent = `${formatPrice(item.price)} each`;
         const discount = document.createElement('span');
         discount.className = 'cart-item-discount';
-        discount.textContent = '35% OFF';
+        discount.textContent = '25% OFF';
         price.append(originalPrice, salePrice, discount);
         const subtotal = document.createElement('p');
         subtotal.className = 'cart-item-subtotal';
